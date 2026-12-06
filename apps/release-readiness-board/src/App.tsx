@@ -270,7 +270,7 @@ export function App() {
         {/* Fleet KPI band */}
         <section
           aria-label="Release readiness summary"
-          className="grid grid-cols-2 gap-3.5 lg:grid-cols-4"
+          className="grid grid-cols-2 gap-3.5 md:grid-cols-4"
         >
           <div className="rounded-lg border border-gray-200 bg-gray-50/70 px-4 py-3.5">
             <p className="font-mono text-[11px] font-medium tracking-wider text-gray-600 uppercase">

@@ -22,6 +22,16 @@ VITE_MIN_SUPPORTED_MINOR=2.5
 VITE_MIN_READY_VERSION=2.6.2
 ```
 
+## Required API capabilities
+
+In **Settings -> Apps -> Manage -> API capabilities**, grant:
+
+- `company:read:any` (read visible customer environments and current inventories)
+- `support:read` (read linked engineering tracker work items and affected accounts)
+- `financial:read` (join open renewal dates and forecast ARR)
+
+Each viewer still sees only the accounts permitted by their own role and workspace visibility rules.
+
 ## Run and deploy
 
 ```bash
