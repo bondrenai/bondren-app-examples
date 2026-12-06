@@ -223,7 +223,7 @@ export function App() {
       className={
         isFullBleed
           ? "min-h-screen bg-gray-50 px-6 py-6 text-gray-900 sm:px-10"
-          : "bg-white px-6 py-5 text-gray-900"
+          : "bg-white px-5 py-5 text-gray-900"
       }
     >
       <div className={isFullBleed ? "mx-auto max-w-6xl space-y-5" : "space-y-5"}>
@@ -376,12 +376,12 @@ export function App() {
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b border-gray-200 bg-gray-50/70 font-mono text-[11px] tracking-wider text-gray-600 uppercase whitespace-nowrap">
-                    <th className="px-3.5 py-2.5 font-medium">Customer</th>
-                    <th className="px-3.5 py-2.5 font-medium">Version</th>
-                    <th className="px-3.5 py-2.5 font-medium">Dependency gate</th>
-                    <th className="px-3.5 py-2.5 font-medium">Linked fix</th>
-                    <th className="px-3.5 py-2.5 font-medium">Renewal window</th>
-                    <th className="px-3.5 py-2.5 font-medium">Status</th>
+                    <th className="py-2.5 pl-4 pr-2.5 font-medium">Customer</th>
+                    <th className="px-2.5 py-2.5 font-medium">Version</th>
+                    <th className="px-2.5 py-2.5 font-medium">Dependency gate</th>
+                    <th className="px-2.5 py-2.5 font-medium">Fix</th>
+                    <th className="px-2.5 py-2.5 font-medium">Renewal</th>
+                    <th className="py-2.5 pl-2.5 pr-4 font-medium">Status</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-100">
@@ -389,13 +389,13 @@ export function App() {
                     const arr = formatCompactArr(row.renewalAmountCents, row.renewalCurrency);
                     const daysLabel =
                       row.renewalDays === null
-                        ? "No open renewal"
+                        ? "None"
                         : row.renewalDays < 0
                           ? `${Math.abs(row.renewalDays)}d overdue`
-                          : `${row.renewalDays} days`;
+                          : `${row.renewalDays}d`;
                     return (
                       <tr key={row.environmentId} className="hover:bg-gray-50/60">
-                        <td className="px-3.5 py-2.5 whitespace-nowrap">
+                        <td className="py-2.5 pl-4 pr-2.5 whitespace-nowrap">
                           <AppLink
                             to={`/companies/${encodeURIComponent(row.companyId)}`}
                             className="font-medium text-gray-900 hover:text-blue-700 hover:underline"
@@ -406,21 +406,21 @@ export function App() {
                             {row.environmentName}
                           </div>
                         </td>
-                        <td className="px-3.5 py-2.5 font-mono text-xs text-gray-800 whitespace-nowrap">
+                        <td className="px-2.5 py-2.5 font-mono text-xs text-gray-800 whitespace-nowrap">
                           {row.productLabel}
                         </td>
-                        <td className="px-3.5 py-2.5 text-xs text-gray-700 whitespace-nowrap">
+                        <td className="px-2.5 py-2.5 text-xs text-gray-700 whitespace-nowrap">
                           {row.dependencyGate}
                         </td>
-                        <td className="px-3.5 py-2.5 font-mono text-xs text-gray-800 whitespace-nowrap">
+                        <td className="px-2.5 py-2.5 font-mono text-xs text-gray-800 whitespace-nowrap">
                           {row.linkedFixes.length > 0
                             ? row.linkedFixes.map((fix) => fix.displayKey).join(", ")
                             : "None"}
                         </td>
-                        <td className="px-3.5 py-2.5 font-mono text-xs tabular-nums text-gray-700 whitespace-nowrap">
+                        <td className="px-2.5 py-2.5 font-mono text-xs tabular-nums text-gray-700 whitespace-nowrap">
                           {arr ? `${daysLabel} · ${arr}` : daysLabel}
                         </td>
-                        <td className="px-3.5 py-2.5 whitespace-nowrap">
+                        <td className="py-2.5 pl-2.5 pr-4 whitespace-nowrap">
                           <Stamp hue={row.statusHue}>{row.statusLabel}</Stamp>
                         </td>
                       </tr>
