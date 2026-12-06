@@ -1,0 +1,8 @@
+@import "@bondren/apps-sdk/styles.css";
+@source "../node_modules/@bondren/apps-sdk/dist";
+
+body {
+  margin: 0;
+  background: var(--color-white);
+  color: var(--color-gray-900);
+}
