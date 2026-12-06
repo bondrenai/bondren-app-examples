@@ -375,13 +375,13 @@ export function App() {
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-gray-200 bg-gray-50/70 font-mono text-[11px] tracking-wider text-gray-600 uppercase">
-                    <th className="px-4 py-2.5 font-medium">Customer</th>
-                    <th className="px-4 py-2.5 font-medium">Production version</th>
-                    <th className="px-4 py-2.5 font-medium">Dependency gate</th>
-                    <th className="px-4 py-2.5 font-medium">Linked fix</th>
-                    <th className="px-4 py-2.5 font-medium">Renewal window</th>
-                    <th className="px-4 py-2.5 font-medium">Status</th>
+                  <tr className="border-b border-gray-200 bg-gray-50/70 font-mono text-[11px] tracking-wider text-gray-600 uppercase whitespace-nowrap">
+                    <th className="px-3.5 py-2.5 font-medium">Customer</th>
+                    <th className="px-3.5 py-2.5 font-medium">Version</th>
+                    <th className="px-3.5 py-2.5 font-medium">Dependency gate</th>
+                    <th className="px-3.5 py-2.5 font-medium">Linked fix</th>
+                    <th className="px-3.5 py-2.5 font-medium">Renewal window</th>
+                    <th className="px-3.5 py-2.5 font-medium">Status</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-100">
@@ -395,7 +395,7 @@ export function App() {
                           : `${row.renewalDays} days`;
                     return (
                       <tr key={row.environmentId} className="hover:bg-gray-50/60">
-                        <td className="px-4 py-3">
+                        <td className="px-3.5 py-2.5 whitespace-nowrap">
                           <AppLink
                             to={`/companies/${encodeURIComponent(row.companyId)}`}
                             className="font-medium text-gray-900 hover:text-blue-700 hover:underline"
@@ -406,21 +406,21 @@ export function App() {
                             {row.environmentName}
                           </div>
                         </td>
-                        <td className="px-4 py-3 font-mono text-xs text-gray-800">
+                        <td className="px-3.5 py-2.5 font-mono text-xs text-gray-800 whitespace-nowrap">
                           {row.productLabel}
                         </td>
-                        <td className="px-4 py-3 text-xs text-gray-700">
+                        <td className="px-3.5 py-2.5 text-xs text-gray-700 whitespace-nowrap">
                           {row.dependencyGate}
                         </td>
-                        <td className="px-4 py-3 font-mono text-xs text-gray-800">
+                        <td className="px-3.5 py-2.5 font-mono text-xs text-gray-800 whitespace-nowrap">
                           {row.linkedFixes.length > 0
                             ? row.linkedFixes.map((fix) => fix.displayKey).join(", ")
                             : "None"}
                         </td>
-                        <td className="px-4 py-3 font-mono text-xs tabular-nums text-gray-700">
+                        <td className="px-3.5 py-2.5 font-mono text-xs tabular-nums text-gray-700 whitespace-nowrap">
                           {arr ? `${daysLabel} · ${arr}` : daysLabel}
                         </td>
-                        <td className="px-4 py-3">
+                        <td className="px-3.5 py-2.5 whitespace-nowrap">
                           <Stamp hue={row.statusHue}>{row.statusLabel}</Stamp>
                         </td>
                       </tr>
